@@ -1,0 +1,18 @@
+# MathLab project status
+
+## Completed
+- Dark Streamlit foundation, shared UI, session scoring, and landing page.
+- Six initial interactive exercises across calculus, linear algebra, and statistics.
+- Testable computation engines plus Pytest coverage.
+
+## Decisions
+- Progress is session-only; no account, database, external service, or secret is required.
+- NumPy handles SVD, eigensystems, and stable least squares; the teaching algorithms are explicit where practical.
+
+## Known limitations
+- Reading notes provide a foundation, but do not yet cover every topic or deliver a full lesson and interactive case study for each item in the expanded brief. Energy forecasting, portfolio optimization, and A/B testing are conceptual examples rather than dedicated simulations.
+- The games remain curated exercises, with limited progression, worked feedback, and chart annotation. The gradient challenge evaluates the learning rate selected in the experiment on a fixed quadratic.
+- Image compression is grayscale for interactive performance.
+- The image-compression smoke test has emitted NumPy runtime warnings during SVD reconstruction on the local environment; investigate before claiming comprehensive numerical validation.
+- Challenges are curated MVP objectives; persistent difficulty ladders and richer randomized banks are future work.
+- Application smoke tests are not yet part of the automated test suite; dependency pins do not lock transitive packages.

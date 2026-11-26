@@ -1,0 +1,36 @@
+# Environments and local settings
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.streamlit/*local*
+.vscode/
+.idea/
+
+# Python and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# OS and editor files
+.DS_Store
+*.swp
+*.swo
+*~
+*.tmp
+
+# Credentials and private data
+*.pem
+*.key
+credentials.json
+token.json
