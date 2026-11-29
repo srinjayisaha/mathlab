@@ -73,38 +73,37 @@ def plot_lesson(kind, key):
 
 def render_lesson(lesson):
     by_id={item.id:item for item in LESSONS}
-    if lesson.id != "gradient-descent":
-        data=CONTENTS[lesson.content_id]
-        st.caption(f"MathLab / {lesson.subject} / {lesson.module}")
-        st.title(lesson.title)
-        st.caption(f"{lesson.difficulty} · {lesson.minutes} · {lesson.status}")
-        st.write("**Learning objective:** " + "; ".join(lesson.objectives) + ".")
-    st.markdown("**Prerequisites**")
+    data=CONTENTS.get(lesson.content_id)
+    st.caption(f"MathLab / {lesson.subject} / {lesson.module}")
+    st.title(lesson.title)
+    st.caption(f"{lesson.difficulty} · {lesson.minutes} · {lesson.status}")
+    st.write("**In this lesson:** " + "; ".join(lesson.objectives) + ".")
     if lesson.prerequisites:
-        for prereq in lesson.prerequisites:
-            st.button(by_id[prereq].title, key=f"prereq-{lesson.id}-{prereq}",on_click=navigate,args=(prereq,))
-    else: st.write("No earlier MathLab lesson is required.")
+        with st.expander("Need a refresher? View prerequisites"):
+            for prereq in lesson.prerequisites:
+                st.button(by_id[prereq].title, key=f"prereq-{lesson.id}-{prereq}",on_click=navigate,args=(prereq,))
     if lesson.id == "gradient-descent":
         render_gradient_descent()
     else:
-        st.markdown("### The problem and intuition")
-        st.write(data["motivation"]); st.write(data["intuition"])
-        st.markdown("### Mathematical formulation")
+        st.markdown("### The idea")
+        st.write(data["intuition"])
+        st.caption(data["motivation"])
+        st.markdown("### In symbols")
         st.latex(data["formula"]); st.write(data["meaning"])
-        st.markdown("### Worked examples")
-        for example in data["examples"]: st.write(example)
-        st.markdown("### Interactive laboratory")
+        st.markdown("### Try it")
         plot_lesson(data["lab"],lesson.id)
-        st.markdown("### Python implementation")
-        st.code(data["code"],language="python")
-        st.markdown("### Common misconception")
-        st.write(data["misconception"])
+        with st.expander("See worked examples"):
+            for example in data["examples"]: st.write(example)
+        with st.expander("See the Python code"):
+            st.code(data["code"],language="python")
+        with st.expander("A common mistake"):
+            st.write(data["misconception"])
         st.markdown("### Knowledge check")
         answer=st.radio(data["question"],["Choose an answer"]+data["options"],key=f"answer-{lesson.id}")
         if answer!="Choose an answer":
             if answer==data["options"][0]: st.success("Correct. " + data["feedback"])
             else: st.info("Not quite. " + data["feedback"])
-        label,url=data["reference"]; st.markdown(f"Further reading: [{label}]({url}).")
+        label,url=data["reference"]; st.caption("Want to go further?"); st.markdown(f"[{label}]({url})")
     st.divider()
     completed=st.session_state.setdefault("curriculum_completed",set())
     checked=st.checkbox("Mark lesson reviewed",value=lesson.id in completed,key=f"completed-{lesson.id}")

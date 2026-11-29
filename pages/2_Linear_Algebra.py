@@ -12,7 +12,7 @@ if st.button("Study vectors and matrices", key="matrix_curriculum"):
     st.session_state["curriculum_track"]="Linear Algebra"
     st.session_state["curriculum_module"]="Matrices"
     st.session_state["curriculum_lesson"]="matrices"
-    st.switch_page("pages/4_Curriculum.py")
+    st.switch_page("pages/0_Curriculum.py")
 st.markdown("Prerequisites: [vectors and basis directions](#lesson-vectors) · [matrices and determinants](#lesson-matrices). Open the relevant lesson above to read it.")
 t=tabs()
 with t[0]: st.write("A matrix maps every vector in a coordinate system. Its determinant gives signed area scaling; zero determinant means the plane has collapsed onto a line or point.")

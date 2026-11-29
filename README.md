@@ -12,7 +12,7 @@ The interface records score and completions only for the active browser session.
 
 ## Curriculum
 
-The curriculum browser organizes a six-track roadmap by subject and module. Thirteen in-progress lessons provide examples, interactive plots, and knowledge checks. Direct prerequisite and previous/next links are available; optional review marks last only for the current session. Most of the wider curriculum remains planned. Existing introductory notes and games remain available in the three worlds. See [the full roadmap](CURRICULUM.md) and [module coverage](CURRICULUM_STATUS.md) for the distinction between existing and planned content.
+The homepage leads with a recommended first lesson, then subject choices, and finally practice games. The curriculum browser organizes a six-track roadmap by subject and module. Thirteen in-progress lessons provide examples, interactive plots, and knowledge checks; optional details are expandable. Direct prerequisite and previous/next links are available; optional review marks last only for the current session. Most of the wider curriculum remains planned. Existing introductory notes and games remain available in the three worlds. See [the full roadmap](CURRICULUM.md) and [module coverage](CURRICULUM_STATUS.md) for the distinction between existing and planned content.
 
 The metadata and prerequisite checks live in `curriculum/registry.py`; reusable rendering and content live separately from the Streamlit entry point and numerical engine. No screenshots are presented as actual until captured from the running app.
 

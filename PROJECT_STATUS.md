@@ -5,6 +5,7 @@
 - Six initial interactive exercises across calculus, linear algebra, and statistics.
 - Testable computation engines plus Pytest coverage.
 - A six-track curriculum catalog and an in-progress gradient-descent lesson with a plotted one-dimensional experiment.
+- Curriculum-first homepage and sidebar order, with games presented as practice and supporting lesson details in expandable sections.
 
 ## Decisions
 - Progress is session-only; no account, database, external service, or secret is required.

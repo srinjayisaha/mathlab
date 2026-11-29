@@ -8,7 +8,7 @@ setup("MathLab · Calculus"); header("WORLD 01", "Multivariable Calculus", "Navi
 curriculum("calculus")
 st.markdown("## Gradient Descent Arena")
 if st.button("Study the gradient descent lesson", key="arena_curriculum"):
-    st.switch_page("pages/4_Curriculum.py")
+    st.switch_page("pages/0_Curriculum.py")
 st.markdown("Prerequisites: [functions and rates](#lesson-functions) · [gradients](#lesson-gradient) · [optional optimization](#lesson-optimization). Open the relevant lesson above to read it.")
 t=tabs()
 with t[0]:

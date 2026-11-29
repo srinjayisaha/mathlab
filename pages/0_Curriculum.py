@@ -1,4 +1,4 @@
-"""Curriculum browser, deliberately separate from the existing worlds."""
+"""Curriculum-first browser, separate from the practice worlds."""
 import streamlit as st
 from curriculum.registry import TRACKS, LESSONS, validate_registry
 from curriculum.renderer import render_lesson
@@ -7,9 +7,9 @@ from ui import setup
 setup("MathLab · Curriculum")
 validate_registry()
 st.sidebar.markdown("### Curriculum")
-track=st.sidebar.selectbox("Subject",list(TRACKS),index=4,key="curriculum_track")
+track=st.sidebar.selectbox("Subject",list(TRACKS),index=0,key="curriculum_track")
 modules=TRACKS[track]
-module=st.sidebar.selectbox("Module",modules,index=2 if track=="Computational and Numerical Mathematics" else 0,key="curriculum_module")
+module=st.sidebar.selectbox("Module",modules,index=2 if track in ("Mathematical Foundations", "Computational and Numerical Mathematics") else 0,key="curriculum_module")
 available=[lesson for lesson in LESSONS if lesson.subject==track and lesson.module==module]
 if available:
     by_id={lesson.id:lesson for lesson in available}

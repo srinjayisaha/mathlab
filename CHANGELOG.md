@@ -8,5 +8,6 @@
 - Added five linked foundation lessons, reusable rendering, interactive diagrams, and optional session-only lesson review marks.
 - Added introductory vector, matrix, conditional-probability and Bayes lessons, with interactive visualizations and links from related games.
 - Added introductory random-variable, sampling-distribution, and least-squares lessons with simulations and examples.
+- Reorganized the landing page and sidebar around lessons first and games afterward; shortened the lesson view and made supporting details expandable.
 - Initial version-controlled snapshot of MathLab: three mathematical worlds, six exercises, foundational reading, and session progress.
 - Document numerical methods, attribution, known limitations, and local development setup.
