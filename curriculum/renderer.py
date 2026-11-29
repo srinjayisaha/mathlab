@@ -2,7 +2,7 @@
 import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
-from math_engine.statistics import posterior
+from math_engine.statistics import posterior, generate_regression_data, mse, ols_fit
 from curriculum.foundations import CONTENTS
 from curriculum.gradient_descent import render as render_gradient_descent
 from curriculum.registry import LESSONS
@@ -14,7 +14,26 @@ def navigate(lesson_id):
     st.session_state["curriculum_lesson"] = lesson.id
 
 def plot_lesson(kind, key):
-    if kind in ("vectors", "matrix"):
+    if kind == "bernoulli":
+        p=st.slider("Success probability p",0.,1.,.25,.05,key=f"prob-{key}")
+        fig=go.Figure(go.Bar(x=["0", "1"],y=[1-p,p],marker_color=["#818CF8", "#22D3EE"]))
+        fig.update_layout(xaxis_title="Outcome",yaxis_title="Probability",yaxis_range=[0,1],height=320)
+        st.write(f"Expected value: {p:.3f}; variance: {p*(1-p):.3f}.")
+    elif kind == "sampling":
+        n=st.slider("Observations per sample",1,100,25,key=f"sample-size-{key}")
+        p=st.slider("Success probability p",.05,.95,.5,.05,key=f"sample-prob-{key}")
+        means=np.random.default_rng(42).binomial(n,p,size=2000)/n
+        fig=go.Figure(go.Histogram(x=means,nbinsx=30,marker_color="#22D3EE"))
+        fig.update_layout(xaxis_title="Sample mean",yaxis_title="Simulated samples",height=320)
+        st.write(f"2,000 simulated samples, seed 42. Theoretical mean: {p:.2f}; standard deviation: {np.sqrt(p*(1-p)/n):.3f}.")
+    elif kind == "regression":
+        slope=st.slider("Candidate slope",-1.,4.,1.,.1,key=f"slope-{key}")
+        intercept=st.slider("Candidate intercept",-2.,4.,0.,.1,key=f"intercept-{key}")
+        x,y=generate_regression_data(n=30,seed=42); a,b=ols_fit(x,y)
+        fig=go.Figure([go.Scatter(x=x,y=y,mode="markers",name="synthetic data"),go.Scatter(x=x,y=slope*x+intercept,name="candidate"),go.Scatter(x=x,y=a*x+b,name="least-squares fit")])
+        fig.update_layout(xaxis_title="Synthetic predictor x",yaxis_title="Synthetic outcome y",height=320)
+        st.write(f"Candidate MSE: {mse(y,slope*x+intercept):.3f}; least-squares MSE: {mse(y,a*x+b):.3f}.")
+    elif kind in ("vectors", "matrix"):
         x=st.slider("First coordinate",-3.,3.,1.,.5,key=f"lab-x-{key}")
         y=st.slider("Second coordinate",-3.,3.,1.,.5,key=f"lab-y-{key}")
         sx=st.slider("Horizontal scale",-2.,2.,2.,.5,key=f"lab-scale-x-{key}") if kind=="matrix" else 1.

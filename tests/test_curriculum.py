@@ -46,6 +46,9 @@ def test_prerequisite_navigation_and_review_mark():
     ("Linear Algebra", "Matrices", "Matrices as Transformations"),
     ("Probability and Statistics", "Probability Foundations", "Conditional Probability"),
     ("Probability and Statistics", "Bayesian Statistics", "Bayes and Base Rates"),
+    ("Probability and Statistics", "Random Variables", "Random Variables and Expectation"),
+    ("Probability and Statistics", "Sampling and Limit Theorems", "Sampling Distributions"),
+    ("Mathematical Foundations of Data Science", "Linear Regression from Three Perspectives", "Least Squares and Projection"),
 ])
 def test_added_lessons_render(subject,module,title):
     from pathlib import Path
@@ -62,3 +65,6 @@ def test_worked_examples_for_new_lessons():
     assert posterior(.01,.9,.95)==pytest.approx(90/585)
     assert np.allclose(transform_points(np.diag([2,3]),[[1,1]]),[[2,3]])
     assert determinant_2x2(np.diag([2,3]))==6
+    from math_engine.statistics import ols_fit
+    assert ols_fit([0,1,2],[1,3,5]) == pytest.approx((2,1))
+    assert np.sqrt(.5*.5/25)==pytest.approx(.1)

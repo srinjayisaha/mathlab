@@ -7,5 +7,6 @@
 - Added a six-track curriculum catalog, roadmap and status report, plus an in-progress gradient-descent lesson and registry validation.
 - Added five linked foundation lessons, reusable rendering, interactive diagrams, and optional session-only lesson review marks.
 - Added introductory vector, matrix, conditional-probability and Bayes lessons, with interactive visualizations and links from related games.
+- Added introductory random-variable, sampling-distribution, and least-squares lessons with simulations and examples.
 - Initial version-controlled snapshot of MathLab: three mathematical worlds, six exercises, foundational reading, and session progress.
 - Document numerical methods, attribution, known limitations, and local development setup.

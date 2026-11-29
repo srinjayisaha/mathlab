@@ -94,3 +94,36 @@ CONTENTS.update({
 "code": "prior, sensitivity, specificity = .01, .90, .95\npositive = prior*sensitivity + (1-prior)*(1-specificity)\nprint(prior*sensitivity/positive)  # approximately 0.154", "lab": "bayes",
 "reference": ("MIT 18.05: Probability and Statistics", "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/")},
 })
+
+CONTENTS.update({
+"random-variables": {
+"motivation": "A random variable assigns a number to each outcome, allowing us to summarize uncertainty quantitatively.",
+"intuition": "A Bernoulli variable equals one for success and zero otherwise. The success probability determines its long-run average under repeated independent trials.",
+"formula": r"P(X=1)=p,\quad P(X=0)=1-p,\quad E[X]=p,\quad \operatorname{Var}(X)=p(1-p)",
+"meaning": "X is the outcome, p is a probability between zero and one, E[X] is its expected value, and variance describes squared deviation from the mean. Because X²=X, E[X²]−E[X]²=p−p².",
+"examples": ["Beginner: p=0.25 gives mean 0.25.", "Intermediate: its variance is 0.25×0.75=0.1875.", "Applied: a binary conversion indicator is a possible Bernoulli model, but a constant independent conversion probability may not describe real visitors."],
+"misconception": "An expectation is a model average; a single Bernoulli outcome is zero or one, not necessarily the mean.",
+"question": "What is the variance when p = 0.25?", "options": ["0.1875", "0.25", "0.75"], "feedback": "The variance is p(1−p)=0.25×0.75=0.1875.",
+"code": "p = 0.25\nmean = p\nvariance = p * (1 - p)\nprint(mean, variance)", "lab": "bernoulli",
+"reference": ("MIT 18.05: Probability and Statistics", "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/")},
+"sampling": {
+"motivation": "An estimate changes across samples; its sampling distribution describes that uncertainty.",
+"intuition": "Repeatedly draw independent groups from the same process and calculate one mean per group. Those means vary less than individual binary outcomes as the group size increases.",
+"formula": r"E[\bar X]=p,\quad \operatorname{SD}(\bar X)=\sqrt{p(1-p)/n}",
+"meaning": "For n independent identically distributed Bernoulli observations with success probability p, X̄ is their mean. Its standard deviation is the standard error when p is known.",
+"examples": ["Beginner: for p=0.5 and n=1 the standard deviation is 0.5.", "Intermediate: for n=25 it is √(0.25/25)=0.1.", "Applied: an A/B test compares sample outcomes; dependence and selection bias can invalidate the simple independent-trial model."],
+"misconception": "The central limit theorem concerns a suitably standardized sample mean under conditions; it does not make the original data normal or remove bias.",
+"question": "What is the standard deviation of the mean for p=0.5 and n=25?", "options": ["0.1", "0.5", "0.25"], "feedback": "Use √(p(1−p)/n)=√(0.25/25)=0.1.",
+"code": "import numpy as np\nrng = np.random.default_rng(42)\nmeans = rng.binomial(25, .5, size=1000) / 25\nprint(means.mean())  # approximately .5", "lab": "sampling",
+"reference": ("MIT 18.05: Probability and Statistics", "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/")},
+"least-squares": {
+"motivation": "Observed outcomes rarely fall exactly on a line. Least squares chooses coefficients that minimize squared prediction errors.",
+"intuition": "The fitted values are a projection of the observation vector onto the space spanned by the columns of the design matrix.",
+"formula": r"L(\beta)=\|y-X\beta\|_2^2,\quad \nabla L=2X^T(X\beta-y),\quad X^T(X\hat\beta-y)=0",
+"meaning": "X is the design matrix, y the outcomes, β the coefficients and Xβ the predictions. Setting the gradient to zero gives the normal equations; the residual is orthogonal to the column space.",
+"examples": ["Beginner: for x=(0,1,2), y=(1,3,5), the line y=1+2x fits exactly.", "Intermediate: its residuals are (0,0,0), so the squared loss is 0.", "Applied: independent equal-variance Gaussian errors give the same coefficient objective under maximum likelihood; that assumption is not needed just to compute the least-squares fit."],
+"misconception": "The inverse formula requires full column rank. Numerical least-squares solvers avoid explicit inversion and can return a solution for rank-deficient data.",
+"question": "For y=(1,3,5) at x=(0,1,2), what slope fits exactly?", "options": ["2", "1", "3"], "feedback": "Each unit increase in x corresponds to an increase of 2 in y.",
+"code": "import numpy as np\nx = np.array([0., 1., 2.])\ny = np.array([1., 3., 5.])\nX = np.column_stack([x, np.ones_like(x)])\nprint(np.linalg.lstsq(X, y, rcond=None)[0])  # slope, intercept", "lab": "regression",
+"reference": ("MIT 18.05: Probability and Statistics", "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/")},
+})

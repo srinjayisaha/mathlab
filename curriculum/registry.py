@@ -35,6 +35,9 @@ LESSONS = (
     Lesson("matrices", "Linear Algebra", "Matrices", "Matrices as Transformations", "Beginner", ("vectors",), ("Interpret matrix columns as transformed basis vectors",), "15–20 min", "In progress", "matrices"),
     Lesson("conditional-probability", "Probability and Statistics", "Probability Foundations", "Conditional Probability", "Beginner", (), ("Compute a probability conditioned on observed evidence",), "10–15 min", "In progress", "conditional-probability"),
     Lesson("bayes", "Probability and Statistics", "Bayesian Statistics", "Bayes and Base Rates", "Intermediate", ("conditional-probability",), ("Update a prior using likelihoods and evidence",), "15–20 min", "In progress", "bayes"),
+    Lesson("random-variables", "Probability and Statistics", "Random Variables", "Random Variables and Expectation", "Beginner", ("conditional-probability",), ("Calculate the expectation and variance of a Bernoulli variable",), "15–20 min", "In progress", "random-variables"),
+    Lesson("sampling", "Probability and Statistics", "Sampling and Limit Theorems", "Sampling Distributions", "Intermediate", ("random-variables",), ("Distinguish a population distribution from a sampling distribution",), "15–20 min", "In progress", "sampling"),
+    Lesson("least-squares", "Mathematical Foundations of Data Science", "Linear Regression from Three Perspectives", "Least Squares and Projection", "Intermediate", ("matrices", "derivatives"), ("Connect residuals, projection and least-squares optimization",), "20–25 min", "In progress", "least-squares"),
 )
 
 def validate_registry(lessons=LESSONS):
