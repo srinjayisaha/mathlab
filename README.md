@@ -28,7 +28,7 @@ Gradient descent uses \(x_{t+1}=x_t-\alpha\nabla f(x_t)\), with explicit instabi
 
 ## Install and run
 
-The pinned direct dependencies have been tested locally with Python 3.9.6. Transitive dependencies are resolved by pip, so this is not a complete lockfile; verify a fresh installation on your target platform.
+Direct dependencies use version markers: NumPy 2.0.2 for Python 3.9–3.10 and NumPy 2.3.5 for Python 3.11 and later. The suite has been exercised with Python 3.9.6 and in a fresh Python 3.14 environment. Transitive dependencies are resolved by the installer, so this is not a complete lockfile; verify the app on the target deployment platform.
 
 ```bash
 python -m venv .venv

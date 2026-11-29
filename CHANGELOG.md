@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Updated NumPy pins for Python 3.14 and removed unused direct SciPy, SymPy, and pandas requirements; tested installation using Python 3.14 prebuilt packages.
 - Updated repository visibility information after making the GitHub project public.
 - Added page smoke tests, numerical edge-case checks, and graceful handling for invalid image input and undefined simulation estimates.
 - Added a portfolio readiness audit, data provenance, deployment guidance, and explicit AI-assistance disclosure.

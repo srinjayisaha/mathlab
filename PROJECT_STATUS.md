@@ -21,5 +21,6 @@
 - The image-compression smoke test has emitted NumPy runtime warnings during SVD reconstruction on the local environment; investigate before claiming comprehensive numerical validation.
 - Challenges are curated MVP objectives; persistent difficulty ladders and richer randomized banks are future work.
 - Application smoke tests cover page rendering, not every interaction; dependency pins do not lock transitive packages.
+- Deployment dependency installation and tests passed in a fresh local Python 3.14 environment; the actual Streamlit Community Cloud build is not yet verified.
 - Public deployment, public repository visibility, screenshots, and a clean deployment-platform build have not been verified.
 - The light redesign has not been inspected with a browser at desktop, tablet, or mobile widths; before/after screenshots are unavailable. Optional dark mode and the full laboratory and assessment redesign are not yet implemented.
