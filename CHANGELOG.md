@@ -10,5 +10,6 @@
 - Added introductory random-variable, sampling-distribution, and least-squares lessons with simulations and examples.
 - Reorganized the landing page and sidebar around lessons first and games afterward; shortened the lesson view and made supporting details expandable.
 - Refreshed the interface with a light theme, subject-specific illustrations, reusable chart styling, a searchable formula reference, and a resettable gradient-descent lesson lab.
+- Refined the homepage spacing and added an annotated contour map, saddle contours, a sheared grid, and a probability-density plot.
 - Initial version-controlled snapshot of MathLab: three mathematical worlds, six exercises, foundational reading, and session progress.
 - Document numerical methods, attribution, known limitations, and local development setup.
