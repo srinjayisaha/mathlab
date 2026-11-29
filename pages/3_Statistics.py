@@ -15,8 +15,9 @@ with t[0]: st.latex(r"\mathrm{MSE}=\frac1n\sum_i(y_i-\hat y_i)^2"); st.write("Or
 with t[1]:
     c1,c2,c3=st.columns(3); n=c1.slider("Sample size",15,150,60); noise=c2.slider("Noise",0.,4.,1.); seed=c3.number_input("Dataset seed",0,999,42); x,y=generate_regression_data(n,2,1,noise,seed); slope=st.slider("Your slope",-1.,5.,1.); intercept=st.slider("Your intercept",-4.,5.,0.); os,oi=ols_fit(x,y); pred=slope*x+intercept; opt=os*x+oi; fig=go.Figure([go.Scatter(x=x,y=y,mode="markers",name="data"),go.Scatter(x=x,y=pred,name="your line"),go.Scatter(x=x,y=opt,name="OLS optimum")]); fig.update_layout(height=460,paper_bgcolor="#F8F9FC",font_color="#172C49"); st.plotly_chart(fig,use_container_width=True); a,b=st.columns(2); a.metric("Your MSE",f"{mse(y,pred):.3f}"); b.metric("Optimal MSE",f"{mse(y,opt):.3f}"); _,_,hist=regression_descent(x,y,.02,150); st.plotly_chart(go.Figure(go.Scatter(y=hist)).update_layout(title="Gradient-descent loss",paper_bgcolor="#F8F9FC",font_color="#172C49"),use_container_width=True)
 with t[2]:
+    with st.expander("Hint",expanded=False): st.write("Adjust your slope and intercept in Experiment. Compare your mean squared error to the least-squares minimum.")
     if st.button("Score my fit"):
-        award("regression-master",100) if mse(y,pred)<=mse(y,opt)*1.1 else st.info("Move your line closer to the least-squares fit.")
+        award("regression-master",100) if mse(y,pred)<=mse(y,opt)*1.1+1e-10 else st.info("Move your line closer to the least-squares fit.")
 with t[3]: st.write("`ols_fit` uses `numpy.linalg.lstsq`, a stable least-squares routine rather than explicitly inverting XᵀX. The gradient and MSE are implemented from scratch.")
 st.markdown("## Bayesian Detective")
 if st.button("Study Bayes and base rates", key="bayes_curriculum"):

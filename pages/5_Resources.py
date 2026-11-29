@@ -1,22 +1,26 @@
-"""A concise reference for concepts implemented elsewhere in MathLab."""
+"""Searchable mathematics reference."""
 import streamlit as st
+from curriculum.reference_data import FORMULAS, GLOSSARY
 from ui import setup
 
 setup("MathLab · Resources")
 st.caption("MathLab / Resources")
 st.title("Formula library & glossary")
-st.write("A quick reference for selected ideas used in the lessons and labs. Use the curriculum for the definitions and assumptions behind each formula.")
+st.write("Look up notation and definitions. Formulas include conditions where they matter; the curriculum explains how to use them.")
 query=st.text_input("Search formulas and terms",placeholder="For example: gradient, determinant, Bayes")
-items=[("Gradient descent",r"\theta_{t+1}=\theta_t-\alpha\nabla J(\theta_t)","The gradient gives local change; α is the learning rate."),
-       ("2×2 determinant",r"\det A=ad-bc", "For A = [[a,b],[c,d]], this is the signed area scaling factor."),
-       ("Mean squared error",r"\mathrm{MSE}=\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat y_i)^2", "The mean of squared differences between observed and predicted values."),
-       ("Bayes' theorem",r"P(H\mid E)=\frac{P(E\mid H)P(H)}{P(E)}", "Updates a prior P(H) when evidence E has positive probability."),
-       ("Rank-k SVD",r"A_k=U_k\Sigma_k V_k^T", "A low-rank approximation built from the leading singular components.")]
-shown=0
-for title,formula,description in items:
-    if query.lower() not in (title+" "+description).lower(): continue
-    shown+=1
-    st.markdown(f"### {title}"); st.latex(formula); st.write(description); st.divider()
-if not shown: st.info("No matching terms. Try a broader search.")
+formula_tab, glossary_tab=st.tabs(["Formula library", "Glossary"])
+with formula_tab:
+    category=st.selectbox("Subject",["All subjects"]+sorted({item[0] for item in FORMULAS}))
+    matches=[item for item in FORMULAS if (category=="All subjects" or item[0]==category) and query.lower() in " ".join(item).lower()]
+    st.caption(f"{len(matches)} formulas")
+    for subject,title,formula,description in matches:
+        with st.expander(f"{title} · {subject}"):
+            st.latex(formula); st.write(description)
+    if not matches: st.info("No matching formulas. Try another search.")
+with glossary_tab:
+    entries=[(term,definition) for term,definition in GLOSSARY.items() if query.lower() in (term+" "+definition).lower()]
+    st.caption(f"{len(entries)} terms")
+    for term,definition in sorted(entries): st.markdown(f"**{term}** — {definition}")
+    if not entries: st.info("No matching terms. Try another search.")
 st.markdown("## References")
 st.markdown("[MIT 18.01: Single Variable Calculus](https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/) · [MIT 18.02: Multivariable Calculus](https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/) · [MIT 18.06: Linear Algebra](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/) · [MIT 18.05: Probability and Statistics](https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/)")

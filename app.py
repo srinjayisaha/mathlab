@@ -15,6 +15,7 @@ with intro:
         st.session_state.update(curriculum_track="Mathematical Foundations",curriculum_module="Functions and Graphs",curriculum_lesson="functions")
         st.switch_page("pages/0_Curriculum.py")
     if st.button("Explore the curriculum",key="home_curriculum"): st.switch_page("pages/0_Curriculum.py")
+    if st.button("Browse the lesson index",key="home_index"): st.switch_page("pages/6_Lesson_Index.py")
 with visual:
     grid=np.linspace(-2,2,70); X,Y=np.meshgrid(grid,grid)
     fig=go.Figure(go.Contour(x=grid,y=grid,z=X**2+2*Y**2,colorscale="Viridis",showscale=False,contours=dict(showlines=True)))

@@ -19,9 +19,20 @@ with t[0]: st.write("A matrix maps every vector in a coordinate system. Its dete
 with t[1]:
     c=st.columns(4); vals=[c[i].number_input(label,-3.,3.,1. if i in(0,3) else 0.,.1,key=f"m{i}") for i,label in enumerate(["a","b","c","d"])]; A=np.array(vals).reshape(2,2); square=np.array([[-1,-1],[1,-1],[1,1],[-1,1],[-1,-1]]); out=transform_points(A,square); fig=go.Figure(); fig.add_trace(go.Scatter(x=square[:,0],y=square[:,1],fill="toself",name="original")); fig.add_trace(go.Scatter(x=out[:,0],y=out[:,1],fill="toself",name="transformed")); fig.update_layout(height=450,yaxis_scaleanchor="x",paper_bgcolor="#F8F9FC",font_color="#172C49"); st.plotly_chart(fig,use_container_width=True); st.metric("det(A)",f"{determinant_2x2(A):.3f}"); st.write("Eigenvalues:",np.linalg.eigvals(A))
 with t[2]:
-    st.write("Target: reflect across the y-axis. Set A to [[-1, 0], [0, 1]].")
-    if st.button("Check morph"):
-        award("matrix-morph",100) if np.allclose(A,[[-1,0],[0,1]],atol=.08) else st.error("Use the target reflection matrix.")
+    targets={"Reflection":(np.array([[-1.,0.],[0.,1.]]),"Mirror the shape across the y-axis."),"Quarter turn":(np.array([[0.,-1.],[1.,0.]]),"Rotate the shape 90° counterclockwise."),"Shear":(np.array([[1.,1.],[0.,1.]]),"Move each point horizontally by its y-coordinate.")}
+    challenge=st.selectbox("Choose a target",list(targets),key="morph_target")
+    target,description=targets[challenge]; st.write(description + " Adjust your matrix in Experiment, then check your result here.")
+    source=np.array([[0.,0.],[1.,0.],[0.,1.],[1.,1.]])
+    desired=transform_points(target,source); current=transform_points(A,source)
+    error=transformation_score(A,source,desired)
+    fig=go.Figure([go.Scatter(x=desired[:,0],y=desired[:,1],mode="markers",name="target",marker=dict(color="#168579",size=12,symbol="diamond")),go.Scatter(x=current[:,0],y=current[:,1],mode="markers",name="your points",marker=dict(color="#315DBA",size=9))])
+    fig.update_layout(height=320,xaxis_title="x",yaxis_title="y",yaxis_scaleanchor="x",paper_bgcolor="#F8F9FC",font_color="#172C49")
+    st.plotly_chart(fig,use_container_width=True,key="morph_challenge_plot")
+    st.caption(f"Vertex root-mean-square coordinate error: {error:.3f}. Target: below 0.05.")
+    with st.expander("Hint"):
+        st.write("The first column of your matrix is where (1,0) lands; the second is where (0,1) lands. Compare the colored points.")
+    if st.button("Check morph",key="morph_check"):
+        award(f"matrix-morph-{challenge}",100) if error<.05 else st.info("Not quite: compare where each basis vector lands and adjust the matrix.")
 with t[3]: st.write("Matrix multiplication is implemented with explicit loops for study. Eigenvalues use NumPy because complex cases and numerical stability matter in production.")
 st.markdown("## Image Compression Lab")
 st.markdown("Prerequisites: [matrices](#lesson-matrices) · [projections and orthogonality](#lesson-projection) · [rank and SVD](#lesson-svd).")

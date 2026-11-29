@@ -7,6 +7,7 @@ from ui import setup
 setup("MathLab · Curriculum")
 validate_registry()
 st.sidebar.markdown("### Curriculum")
+if st.sidebar.button("Browse all lessons",key="curriculum_index"): st.switch_page("pages/6_Lesson_Index.py")
 st.sidebar.caption("Choose a subject, then a module and lesson. Planned modules are labeled in the main view.")
 track=st.sidebar.selectbox("Subject",list(TRACKS),index=0,key="curriculum_track")
 modules=TRACKS[track]
