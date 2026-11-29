@@ -17,9 +17,9 @@ with t[0]:
 with t[1]:
     name=st.selectbox("Surface",list(FUNCTIONS),key="calcfun"); f,g,opt=FUNCTIONS[name]; a,b=st.columns(2); start=np.array([a.slider("Start x",-5.,5.,-2.,key="cx"),b.slider("Start y",-5.,5.,2.,key="cy")]); lr=st.slider("Learning rate",.001,1.,.08,key="clr",format="%.3f"); result=gradient_descent(f,g,start,lr,250,1e-5)
     grid=np.linspace(-4,4,80); X,Y=np.meshgrid(grid,grid); Z=np.array([[f(np.array([u,v])) for u in grid] for v in grid])
-    fig=go.Figure(go.Contour(x=grid,y=grid,z=Z,colorscale="Viridis")); fig.add_trace(go.Scatter(x=result.path[:,0],y=result.path[:,1],mode="lines+markers",line=dict(color="#22D3EE",width=3),name="trajectory")); fig.update_layout(height=470,paper_bgcolor="#0B1120",font_color="#F1F5F9"); st.plotly_chart(fig,use_container_width=True)
+    fig=go.Figure(go.Contour(x=grid,y=grid,z=Z,colorscale="Viridis")); fig.add_trace(go.Scatter(x=result.path[:,0],y=result.path[:,1],mode="lines+markers",line=dict(color="#315DBA",width=3),name="trajectory")); fig.update_layout(height=470,paper_bgcolor="#F8F9FC",font_color="#172C49"); st.plotly_chart(fig,use_container_width=True)
     c1,c2,c3=st.columns(3); c1.metric("Initial loss",f"{result.values[0]:.4g}"); c2.metric("Final loss",f"{result.values[-1]:.4g}"); c3.metric("Status",result.status)
-    st.plotly_chart(go.Figure(go.Scatter(y=result.values,mode="lines")).update_layout(title="Loss by iteration",paper_bgcolor="#0B1120",font_color="#F1F5F9"),use_container_width=True)
+    st.plotly_chart(go.Figure(go.Scatter(y=result.values,mode="lines")).update_layout(title="Loss by iteration",paper_bgcolor="#F8F9FC",font_color="#172C49"),use_container_width=True)
 with t[2]:
     st.write("Reach a loss below 0.001 on the convex quadratic using fewer than 100 steps.")
     if st.button("Check Arena challenge"):

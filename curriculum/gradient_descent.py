@@ -3,6 +3,12 @@ import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
 from math_engine.calculus import gradient_descent, quadratic, quadratic_grad
+from charts import style_chart
+
+def reset_lab():
+    st.session_state.lesson_gd_lr = 0.15
+    st.session_state.lesson_gd_start = 4.0
+    st.session_state.lesson_gd_steps = 8
 
 def render():
     st.markdown("### The idea")
@@ -17,6 +23,7 @@ def render():
         st.markdown(r"**Too large a step.** If $\alpha=1.1$, the multiplier is $-1.2$: the sign alternates and the magnitude grows. For this quadratic, convergence from every starting point requires $0<\alpha<1$.")
     st.markdown("### Try it")
     st.write("Minimize J(x) = x². Change the learning rate to compare steady progress, oscillation, and divergence.")
+    st.button("Reset parameters",key="reset_gd_lesson",on_click=reset_lab)
     a,b,c=st.columns(3)
     lr=a.slider("Learning rate (α)",0.01,1.25,0.15,0.01,key="lesson_gd_lr")
     start=b.slider("Starting position",-5.0,5.0,4.0,0.1,key="lesson_gd_start")
@@ -26,8 +33,8 @@ def render():
     xs=result.path[:,0]
     m1,m2=st.columns(2); m1.metric("Final parameter",f"{xs[-1]:.4f}"); m2.metric("Final loss",f"{result.values[-1]:.4f}")
     domain=np.linspace(-max(5,abs(start)),max(5,abs(start)),250)
-    fig=go.Figure([go.Scatter(x=domain,y=domain**2,name="J(x) = x²",line=dict(color="#818CF8")),go.Scatter(x=xs,y=result.values,mode="lines+markers",name="Iterations",line=dict(color="#22D3EE"),marker=dict(size=8))])
-    fig.update_layout(height=360,paper_bgcolor="#0B1120",plot_bgcolor="#172033",font_color="#F1F5F9",xaxis_title="Parameter x",yaxis_title="Objective J(x)",margin=dict(l=20,r=20,t=25,b=20))
+    fig=go.Figure([go.Scatter(x=domain,y=domain**2,name="J(x) = x²",line=dict(color="#8065AC")),go.Scatter(x=xs,y=result.values,mode="lines+markers",name="Iterations",line=dict(color="#315DBA"),marker=dict(size=8))])
+    style_chart(fig,"Parameter x","Objective J(x)",height=360)
     st.plotly_chart(fig,use_container_width=True)
     st.caption("Figure: the curve is the objective; connected markers show successive parameter values. Large steps may leave the displayed curve range.")
     st.write(f"After {len(xs)-1} updates, the engine reports: **{result.status}**. A maximum-iteration status does not mean the sequence is divergent.")

@@ -12,7 +12,7 @@ The interface records score and completions only for the active browser session.
 
 ## Curriculum
 
-The homepage leads with a recommended first lesson, then subject choices, and finally practice games. The curriculum browser organizes a six-track roadmap by subject and module. Thirteen in-progress lessons provide examples, interactive plots, and knowledge checks; optional details are expandable. Direct prerequisite and previous/next links are available; optional review marks last only for the current session. Most of the wider curriculum remains planned. Existing introductory notes and games remain available in the three worlds. See [the full roadmap](CURRICULUM.md) and [module coverage](CURRICULUM_STATUS.md) for the distinction between existing and planned content.
+The light academic interface leads with a recommended first lesson, subject choices, and practice labs. The curriculum browser organizes a six-track roadmap by subject and module; the resource page offers a searchable selection of formulas. Thirteen in-progress lessons provide examples, interactive plots, and knowledge checks; optional details are expandable. Direct prerequisite and previous/next links are available; optional review marks last only for the current session. Most of the wider curriculum remains planned. Existing introductory notes and games remain available in the three worlds. See [the full roadmap](CURRICULUM.md) and [module coverage](CURRICULUM_STATUS.md) for the distinction between existing and planned content.
 
 The metadata and prerequisite checks live in `curriculum/registry.py`; reusable rendering and content live separately from the Streamlit entry point and numerical engine. No screenshots are presented as actual until captured from the running app.
 
@@ -44,7 +44,7 @@ After approving a push, use [Streamlit Community Cloud](https://share.streamlit.
 
 ## Study guide and limitations
 
-For interviews, understand analytical versus numerical gradients, learning-rate instability, Hessian definiteness, determinant/eigenvalues/SVD, stable least-squares solving, MSE gradients, and Bayes/base-rate neglect. The image lab uses grayscale and theoretical factor storage rather than a real file-size guarantee; future work includes RGB support, richer randomized challenges, persistent profiles, and UI tests.
+For interviews, understand analytical versus numerical gradients, learning-rate instability, Hessian definiteness, determinant/eigenvalues/SVD, stable least-squares solving, MSE gradients, and Bayes/base-rate neglect. The image lab uses grayscale and theoretical factor storage rather than a real file-size guarantee; future work includes RGB support, richer randomized challenges, persistent profiles, and deeper UI tests. The light redesign still needs visual checks at desktop and mobile widths; screenshots and optional dark mode are not yet available.
 
 ## Development and attribution
 

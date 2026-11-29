@@ -6,6 +6,7 @@ from math_engine.statistics import posterior, generate_regression_data, mse, ols
 from curriculum.foundations import CONTENTS
 from curriculum.gradient_descent import render as render_gradient_descent
 from curriculum.registry import LESSONS
+from charts import style_chart
 
 def navigate(lesson_id):
     lesson = next(item for item in LESSONS if item.id == lesson_id)
@@ -16,14 +17,14 @@ def navigate(lesson_id):
 def plot_lesson(kind, key):
     if kind == "bernoulli":
         p=st.slider("Success probability p",0.,1.,.25,.05,key=f"prob-{key}")
-        fig=go.Figure(go.Bar(x=["0", "1"],y=[1-p,p],marker_color=["#818CF8", "#22D3EE"]))
+        fig=go.Figure(go.Bar(x=["0", "1"],y=[1-p,p],marker_color=["#8065AC", "#315DBA"]))
         fig.update_layout(xaxis_title="Outcome",yaxis_title="Probability",yaxis_range=[0,1],height=320)
         st.write(f"Expected value: {p:.3f}; variance: {p*(1-p):.3f}.")
     elif kind == "sampling":
         n=st.slider("Observations per sample",1,100,25,key=f"sample-size-{key}")
         p=st.slider("Success probability p",.05,.95,.5,.05,key=f"sample-prob-{key}")
         means=np.random.default_rng(42).binomial(n,p,size=2000)/n
-        fig=go.Figure(go.Histogram(x=means,nbinsx=30,marker_color="#22D3EE"))
+        fig=go.Figure(go.Histogram(x=means,nbinsx=30,marker_color="#315DBA"))
         fig.update_layout(xaxis_title="Sample mean",yaxis_title="Simulated samples",height=320)
         st.write(f"2,000 simulated samples, seed 42. Theoretical mean: {p:.2f}; standard deviation: {np.sqrt(p*(1-p)/n):.3f}.")
     elif kind == "regression":
@@ -39,8 +40,8 @@ def plot_lesson(kind, key):
         sx=st.slider("Horizontal scale",-2.,2.,2.,.5,key=f"lab-scale-x-{key}") if kind=="matrix" else 1.
         sy=st.slider("Vertical scale",-2.,3.,3.,.5,key=f"lab-scale-y-{key}") if kind=="matrix" else 1.
         fig=go.Figure()
-        fig.add_trace(go.Scatter(x=[0,x],y=[0,y],mode="lines+markers",name="input",line=dict(color="#818CF8",width=4)))
-        fig.add_trace(go.Scatter(x=[0,sx*x],y=[0,sy*y],mode="lines+markers",name="scaled output",line=dict(color="#22D3EE",width=4)))
+        fig.add_trace(go.Scatter(x=[0,x],y=[0,y],mode="lines+markers",name="input",line=dict(color="#8065AC",width=4)))
+        fig.add_trace(go.Scatter(x=[0,sx*x],y=[0,sy*y],mode="lines+markers",name="scaled output",line=dict(color="#315DBA",width=4)))
         fig.update_layout(xaxis_title="First coordinate",yaxis_title="Second coordinate",yaxis_scaleanchor="x",height=320)
         st.write(f"Input ({x:.1f}, {y:.1f}); output ({sx*x:.1f}, {sy*y:.1f}).")
     elif kind == "bayes":
@@ -48,7 +49,7 @@ def plot_lesson(kind, key):
         sensitivity=st.slider("Sensitivity",.1,1.,.9,.05,key=f"lab-sens-{key}")
         specificity=st.slider("Specificity",.1,1.,.95,.05,key=f"lab-spec-{key}")
         post=posterior(prevalence,sensitivity,specificity)
-        fig=go.Figure(go.Bar(x=["Prior", "After positive test"],y=[prevalence,post],marker_color=["#818CF8", "#22D3EE"]))
+        fig=go.Figure(go.Bar(x=["Prior", "After positive test"],y=[prevalence,post],marker_color=["#8065AC", "#315DBA"]))
         fig.update_layout(xaxis_title="Information",yaxis_title="Probability",yaxis_tickformat=".0%",yaxis_range=[0,1],height=320)
         st.write(f"Under this fictional model, P(condition | positive) = {post:.1%}.")
     elif kind == "partial":
@@ -56,19 +57,19 @@ def plot_lesson(kind, key):
         y=st.slider("y coordinate",-3.,3.,2.,.1,key=f"lab-y-{key}")
         grid=np.linspace(-3,3,60); X,Y=np.meshgrid(grid,grid)
         fig=go.Figure(go.Contour(x=grid,y=grid,z=X**2+2*Y**2,colorscale="Viridis",name="f(x,y)"))
-        fig.add_trace(go.Scatter(x=[x],y=[y],mode="markers",name="selected point",marker=dict(color="white",size=11)))
+        fig.add_trace(go.Scatter(x=[x],y=[y],mode="markers",name="selected point",marker=dict(color="#172C49",size=11)))
         fig.update_layout(xaxis_title="x",yaxis_title="y",height=320)
         st.write(f"At ({x:.1f}, {y:.1f}), f = {x*x+2*y*y:.2f}; ∇f = ({2*x:.2f}, {4*y:.2f}).")
     else:
         x=st.slider("Input x",-4.,4.,2.,.1,key=f"lab-x-{key}")
         domain=np.linspace(-4,4,200)
-        fig=go.Figure(go.Scatter(x=domain,y=domain**2,name="f(x) = x²",line=dict(color="#818CF8")))
-        fig.add_trace(go.Scatter(x=[x],y=[x*x],mode="markers",name="selected point",marker=dict(color="#22D3EE",size=11)))
+        fig=go.Figure(go.Scatter(x=domain,y=domain**2,name="f(x) = x²",line=dict(color="#8065AC")))
+        fig.add_trace(go.Scatter(x=[x],y=[x*x],mode="markers",name="selected point",marker=dict(color="#315DBA",size=11)))
         if kind=="derivative":
-            fig.add_trace(go.Scatter(x=domain,y=x*x+2*x*(domain-x),name="tangent",line=dict(color="#34D399",dash="dash")))
+            fig.add_trace(go.Scatter(x=domain,y=x*x+2*x*(domain-x),name="tangent",line=dict(color="#168579",dash="dash")))
         fig.update_layout(xaxis_title="Input x",yaxis_title="Output f(x)",height=320)
         st.write(f"f({x:.1f}) = {x*x:.2f}; local derivative = {2*x:.2f}.")
-    fig.update_layout(paper_bgcolor="#0B1120",plot_bgcolor="#172033",font_color="#F1F5F9",margin=dict(l=20,r=20,t=20,b=20))
+    style_chart(fig,fig.layout.xaxis.title.text,fig.layout.yaxis.title.text,height=320)
     st.plotly_chart(fig,use_container_width=True,key=f"plot-{key}")
 
 def render_lesson(lesson):
@@ -99,9 +100,12 @@ def render_lesson(lesson):
         with st.expander("A common mistake"):
             st.write(data["misconception"])
         st.markdown("### Knowledge check")
-        answer=st.radio(data["question"],["Choose an answer"]+data["options"],key=f"answer-{lesson.id}")
-        if answer!="Choose an answer":
-            if answer==data["options"][0]: st.success("Correct. " + data["feedback"])
+        with st.form(f"question-{lesson.id}"):
+            answer=st.radio(data["question"],["Choose an answer"]+data["options"],key=f"answer-{lesson.id}")
+            submitted=st.form_submit_button("Check answer")
+        if submitted:
+            if answer=="Choose an answer": st.info("Choose an answer first.")
+            elif answer==data["options"][0]: st.success("Correct. " + data["feedback"])
             else: st.info("Not quite. " + data["feedback"])
         label,url=data["reference"]; st.caption("Want to go further?"); st.markdown(f"[{label}]({url})")
     st.divider()

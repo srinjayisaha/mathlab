@@ -6,6 +6,7 @@
 - Testable computation engines plus Pytest coverage.
 - A six-track curriculum catalog and an in-progress gradient-descent lesson with a plotted one-dimensional experiment.
 - Curriculum-first homepage and sidebar order, with games presented as practice and supporting lesson details in expandable sections.
+- Light theme and searchable formula reference; responsive layout and legacy labs require further visual review.
 
 ## Decisions
 - Progress is session-only; no account, database, external service, or secret is required.
@@ -20,3 +21,4 @@
 - Challenges are curated MVP objectives; persistent difficulty ladders and richer randomized banks are future work.
 - Application smoke tests cover page rendering, not every interaction; dependency pins do not lock transitive packages.
 - Public deployment, public repository visibility, screenshots, and a clean deployment-platform build have not been verified.
+- The light redesign has not been inspected with a browser at desktop, tablet, or mobile widths; before/after screenshots are unavailable. Optional dark mode and the full laboratory and assessment redesign are not yet implemented.
