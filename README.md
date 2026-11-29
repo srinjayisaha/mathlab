@@ -10,6 +10,8 @@
 
 The interface records score and completions only for the active browser session.
 
+**Live app:** not deployed yet. **Repository:** https://github.com/srinjayisaha/mathlab (currently private; a reader without access cannot view it). No screenshot is included until one is captured from the actual running application.
+
 ## Architecture and methods
 
 Each world begins with expandable reading notes in `lessons.py`; the exercises below them let readers investigate selected ideas. The homepage connects regression to projection, optimization, and Gaussian maximum likelihood. The application uses synthetic examples, not real financial or clinical datasets. Further reading links point to MIT OpenCourseWare course materials.
@@ -32,7 +34,7 @@ python -m pytest -v
 
 ## Deployment
 
-Push to GitHub, create a Streamlit Community Cloud app targeting `app.py`, and use `requirements.txt`. No credentials, paid APIs, or absolute local paths are needed.
+After approving a push, use [Streamlit Community Cloud](https://share.streamlit.io/) to create an app from repository `srinjayisaha/mathlab`, branch `main`, and entry point `app.py`. Select a supported Python version compatible with the pinned packages and verify a fresh build. The repository's `requirements.txt` supplies Python dependencies; no application secrets or paid APIs are needed. An app deployed from a private repository is private by default; its sharing settings can be changed separately to make the app public. Do not change either visibility setting until ready. Open the resulting URL in a signed-out browser to verify public access and test each exercise. See the [deployment](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy), [dependencies](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies), and [sharing](https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app) documentation.
 
 ## Study guide and limitations
 
@@ -41,3 +43,9 @@ For interviews, understand analytical versus numerical gradients, learning-rate 
 ## Development and attribution
 
 This project was developed with AI assistance for code, explanations, and documentation. The project owner should review and validate changes before relying on or presenting them. See [methodology and references](docs/methodology.md), [project status](PROJECT_STATUS.md), and [changelog](CHANGELOG.md) for scope and limitations.
+
+The project owner supplied the project direction and requirements; AI tools assisted with implementation, content, and revisions. This record does not assert independent authorship of generated code or claim a level of mathematical understanding. The owner should be prepared to explain, test, and critique the methods personally.
+
+## Data and interpretation
+
+Regression data are generated with a fixed pseudorandom seed, with configurable noise. The image lab uses an internally generated grayscale sample or a user-uploaded PNG/JPEG, resized to 220 × 160 pixels and converted to grayscale. The Bayesian example simulates fictional test outcomes; it is not a clinical dataset. A fitted line and simulated posterior illustrate a model, not measured real-world outcomes. See [the audit](docs/audit.md) for prioritized remaining work.

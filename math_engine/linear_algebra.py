@@ -18,7 +18,9 @@ def transform_points(a: np.ndarray, points: np.ndarray) -> np.ndarray:
 def transformation_score(a: np.ndarray, source: np.ndarray, target: np.ndarray) -> float:
     return float(np.sqrt(np.mean((transform_points(a,source)-np.asarray(target))**2)))
 def rank_k_approximation(image: np.ndarray, k: int) -> tuple[np.ndarray, np.ndarray]:
-    image=np.asarray(image,float); limit=min(image.shape)
+    image=np.asarray(image,float)
+    if image.ndim != 2 or not image.size or not np.all(np.isfinite(image)): raise ValueError("image must be a nonempty finite two-dimensional array")
+    limit=min(image.shape)
     if not 1<=k<=limit: raise ValueError("k must be between 1 and min(image dimensions)")
     u,s,vt=np.linalg.svd(image, full_matrices=False)
     return (u[:,:k]*s[:k])@vt[:k,:], s

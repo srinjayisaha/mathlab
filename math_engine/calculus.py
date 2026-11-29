@@ -40,7 +40,7 @@ class DescentResult:
 def gradient_descent(f: Callable[[Array], float], grad: Callable[[Array], Array], start: Array,
                      learning_rate: float, max_iter: int = 200, tolerance: float = 1e-6) -> DescentResult:
     """Basic fixed-step gradient descent, with explicit divergence checks."""
-    if learning_rate <= 0 or max_iter < 1 or tolerance <= 0: raise ValueError("invalid optimization parameters")
+    if not np.isfinite(learning_rate) or not np.isfinite(tolerance) or learning_rate <= 0 or max_iter < 1 or tolerance <= 0: raise ValueError("invalid optimization parameters")
     x = np.asarray(start, dtype=float).copy(); path=[x.copy()]; values=[f(x)]; grads=[]; status="maximum iterations reached"
     for _ in range(max_iter):
         g=np.asarray(grad(x), dtype=float); grads.append(g)
@@ -48,6 +48,8 @@ def gradient_descent(f: Callable[[Array], float], grad: Callable[[Array], Array]
             status="diverged"; break
         if np.linalg.norm(g) < tolerance: status="converged"; break
         x = x-learning_rate*g; path.append(x.copy()); values.append(f(x))
+        if not np.isfinite(values[-1]) or not np.all(np.isfinite(x)) or np.linalg.norm(x)>1e8:
+            status="diverged"; break
     return DescentResult(np.asarray(path), np.asarray(values), np.asarray(grads), status)
 
 def hessian(f: Callable[[Array], float], x: Array, h: float=1e-4) -> Array:

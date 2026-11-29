@@ -4,6 +4,7 @@ import plotly.graph_objects as go
 from ui import setup
 
 setup()
+st.caption("Choose a world below or use the sidebar. Each world includes optional foundations, experiments, and challenges.")
 st.markdown("<div class='hero'><div class='eyebrow'>MATHLAB / COMPUTATIONAL LEARNING</div><h1>Mathematics,<br>beyond the textbook.</h1><p class='muted'>Explore the mathematical foundations of data science through interactive challenges, computational experiments, and visual simulations.</p></div>", unsafe_allow_html=True)
 columns = st.columns(3)
 for col, label, value in zip(columns, ("TOTAL POINTS", "COMPLETED CHALLENGES", "SESSION PROGRESS"), (st.session_state.points, len(st.session_state.completed), f"{len(st.session_state.completed) / 6:.0%}")):
@@ -67,3 +68,4 @@ b.metric("Points earned",st.session_state.points)
 st.caption("Progress is kept for this session and may reset when it ends.")
 st.markdown("### About MathLab")
 st.write("MathLab is a computational mathematics project built with Python and Streamlit. Its exercises connect mathematical definitions to numerical experiments; the calculations are kept in a separate, tested engine.")
+st.markdown("[View the GitHub repository](https://github.com/srinjayisaha/mathlab) · The repository is currently private; access is limited to authorized viewers.")

@@ -7,7 +7,7 @@ def generate_regression_data(n:int=60, slope:float=2., intercept:float=1., noise
     rng=np.random.default_rng(seed); x=np.linspace(-5,5,n); return x, slope*x+intercept+rng.normal(0,noise,n)
 def mse(y, pred):
     y=np.asarray(y,float); pred=np.asarray(pred,float)
-    if y.shape!=pred.shape: raise ValueError("shapes must match")
+    if y.shape!=pred.shape or y.size==0 or not np.all(np.isfinite(y)) or not np.all(np.isfinite(pred)): raise ValueError("inputs must be nonempty, finite, and have matching shapes")
     return float(np.mean((y-pred)**2))
 def ols_fit(x,y):
     x=np.asarray(x,float); y=np.asarray(y,float); X=np.column_stack((x,np.ones_like(x)))
@@ -30,4 +30,4 @@ def bayes_simulation(prior,sensitivity,specificity,n=10000,seed=42):
     if n<1: raise ValueError("n must be positive")
     if not all(0<=p<=1 for p in (prior,sensitivity,specificity)): raise ValueError("probabilities must be in [0, 1]")
     rng=np.random.default_rng(seed); disease=rng.random(n)<prior; positive=np.where(disease,rng.random(n)<sensitivity,rng.random(n)<1-specificity)
-    return float(np.mean(disease[positive])) if positive.any() else 0., int(positive.sum())
+    return float(np.mean(disease[positive])) if positive.any() else None, int(positive.sum())

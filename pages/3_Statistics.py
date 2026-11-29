@@ -23,7 +23,7 @@ st.markdown("Prerequisites: [conditional probability](#lesson-probability) · [B
 u=tabs()
 with u[0]: st.latex(r"P(H|E)=\frac{P(E|H)P(H)}{P(E)}"); st.write("A positive test is not the same as a high probability of the condition: base rates and false positives both matter.")
 with u[1]:
-    a,b,c=st.columns(3); prior=a.slider("Prior prevalence",.001,.5,.02); sens=b.slider("Sensitivity",.5,1.,.9); spec=c.slider("Specificity",.5,1.,.95); post=posterior(prior,sens,spec); sim,count=bayes_simulation(prior,sens,spec,20000,21); st.metric("P(condition | positive)",f"{post:.2%}"); st.write(f"Monte Carlo estimate from {count:,} positives: **{sim:.2%}**"); fig=go.Figure(go.Bar(x=["Prior","Posterior"],y=[prior,post],marker_color=["#818CF8","#22D3EE"])); fig.update_layout(height=330,paper_bgcolor="#0B1120",font_color="#F1F5F9",yaxis_tickformat=".0%"); st.plotly_chart(fig,use_container_width=True)
+    a,b,c=st.columns(3); prior=a.slider("Prior prevalence",.001,.5,.02); sens=b.slider("Sensitivity",.5,1.,.9); spec=c.slider("Specificity",.5,1.,.95); post=posterior(prior,sens,spec); sim,count=bayes_simulation(prior,sens,spec,20000,21); st.metric("P(condition | positive)",f"{post:.2%}"); st.write(f"Monte Carlo estimate from {count:,} positives: **{sim:.2%}**" if sim is not None else "No positive results were simulated, so the conditional estimate is undefined."); fig=go.Figure(go.Bar(x=["Prior","Posterior"],y=[prior,post],marker_color=["#818CF8","#22D3EE"])); fig.update_layout(height=330,paper_bgcolor="#0B1120",font_color="#F1F5F9",yaxis_tickformat=".0%",yaxis_title="Probability"); st.plotly_chart(fig,use_container_width=True)
 with u[2]:
     guess=st.number_input("Your posterior estimate (%)",0.,100.,10.)/100
     if st.button("Submit estimate"):

@@ -1,7 +1,7 @@
 import streamlit as st
 import numpy as np
 import plotly.graph_objects as go
-from PIL import Image
+from PIL import Image, UnidentifiedImageError
 from ui import setup,header,tabs,award
 from math_engine.linear_algebra import *
 from lessons import curriculum
@@ -23,7 +23,12 @@ st.markdown("Prerequisites: [matrices](#lesson-matrices) · [projections and ort
 u=tabs()
 with u[0]: st.latex(r"A_k=U_k\Sigma_kV_k^T"); st.write("SVD retains the directions carrying the most squared signal energy. This is closely related to PCA and dimensionality reduction.")
 with u[1]:
-    file=st.file_uploader("Upload an image",type=["png","jpg","jpeg"]); im=Image.open(file).convert("L") if file else Image.fromarray(np.uint8(np.outer(np.linspace(0,255,160),np.ones(220))*.6+np.outer(np.ones(160),np.linspace(0,80,220))))
+    file=st.file_uploader("Upload an image",type=["png","jpg","jpeg"])
+    try:
+        im=Image.open(file).convert("L") if file else Image.fromarray(np.uint8(np.outer(np.linspace(0,255,160),np.ones(220))*.6+np.outer(np.ones(160),np.linspace(0,80,220))))
+    except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
+        st.error("The image could not be read. Please upload a valid PNG or JPEG.")
+        st.stop()
     arr=np.asarray(im.resize((220,160)),float); k=st.slider("Rank k",1,min(arr.shape),20,key="rank"); data=compression_metrics(arr,k); a,b,c=st.columns(3); a.image(arr,caption="Original",clamp=True); b.image(data["reconstruction"],caption="Rank-k reconstruction",clamp=True); c.image(abs(arr-data["reconstruction"]),caption="Absolute error",clamp=True); st.metric("Retained energy",f"{data['energy']:.1%}"); st.metric("Theoretical factor storage / original",f"{data['ratio']:.1%}"); st.plotly_chart(go.Figure(go.Scatter(y=data['singular_values'])).update_layout(title="Singular value spectrum",paper_bgcolor="#0B1120",font_color="#F1F5F9"),use_container_width=True)
 with u[2]:
     st.write("Compression budget: retain at most 20% of the original matrix-factor storage while keeping ≥ 90% energy.")

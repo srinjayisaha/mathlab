@@ -15,4 +15,5 @@
 - Image compression is grayscale for interactive performance.
 - The image-compression smoke test has emitted NumPy runtime warnings during SVD reconstruction on the local environment; investigate before claiming comprehensive numerical validation.
 - Challenges are curated MVP objectives; persistent difficulty ladders and richer randomized banks are future work.
-- Application smoke tests are not yet part of the automated test suite; dependency pins do not lock transitive packages.
+- Application smoke tests cover page rendering, not every interaction; dependency pins do not lock transitive packages.
+- Public deployment, public repository visibility, screenshots, and a clean deployment-platform build have not been verified.

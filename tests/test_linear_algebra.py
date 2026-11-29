@@ -10,3 +10,8 @@ def test_svd_quality_improves():
     a=np.arange(30.).reshape(5,6); assert compression_metrics(a,4)["mse"]<=compression_metrics(a,1)["mse"]
 def test_invalid_rank():
     with pytest.raises(ValueError): rank_k_approximation(np.ones((2,2)),3)
+def test_invalid_image_and_zero_energy():
+    with pytest.raises(ValueError): rank_k_approximation(np.array([1.,2.]),1)
+    with pytest.raises(ValueError): rank_k_approximation(np.array([[np.nan]]),1)
+    result=compression_metrics(np.zeros((3,4)),1)
+    assert result['mse']==0 and result['energy']==1
