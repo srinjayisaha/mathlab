@@ -1,6 +1,6 @@
 # MathLab curriculum roadmap
 
-This roadmap describes the intended scope, not completed teaching content. The existing three worlds contain introductory notes and six exercises. The new structured curriculum begins with one in-progress gradient-descent lesson. Users can still access all existing worlds directly. The registry validates explicit prerequisite links; foundational prerequisite lessons have not yet been authored as registry entries, so the first lesson states its prerequisites in text rather than claiming linked coverage.
+This roadmap describes the intended scope, not completed teaching content. The existing three worlds contain introductory notes and six exercises. The structured curriculum currently contains an in-progress gradient-descent lesson and five short foundational lessons, linked in the registry. Users can still access all existing worlds directly. The registry validates explicit prerequisite links and cycles. Review marks are optional and session-only.
 
 ## 1. Mathematical Foundations
 

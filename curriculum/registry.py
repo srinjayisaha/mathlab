@@ -25,7 +25,12 @@ TRACKS = {
 }
 
 LESSONS = (
-    Lesson("gradient-descent", "Computational and Numerical Mathematics", "Optimization Algorithms", "Gradient Descent", "Intermediate", (), ("Derive the update from local slope", "Predict the effect of learning rate", "Interpret convergence and divergence"), "25–35 min", "In progress", "gradient_descent"),
+    Lesson("functions", "Mathematical Foundations", "Functions and Graphs", "Functions and Graphs", "Beginner", (), ("Interpret inputs, outputs, domains, and ranges",), "10–15 min", "In progress", "functions"),
+    Lesson("derivatives", "Calculus and Multivariable Calculus", "Differentiation", "Derivatives and Local Change", "Beginner", ("functions",), ("Interpret a derivative as a local rate",), "10–15 min", "In progress", "derivatives"),
+    Lesson("partial-derivatives", "Calculus and Multivariable Calculus", "Partial Differentiation", "Partial Derivatives", "Beginner", ("derivatives",), ("Calculate a partial derivative while holding other inputs fixed",), "10–15 min", "In progress", "partial-derivatives"),
+    Lesson("gradients", "Calculus and Multivariable Calculus", "Partial Differentiation", "Gradients and Directional Change", "Intermediate", ("partial-derivatives",), ("Interpret the gradient and directional derivatives",), "15–20 min", "In progress", "gradients"),
+    Lesson("convexity", "Calculus and Multivariable Calculus", "Multivariable Optimization", "Convexity and Minima", "Intermediate", ("derivatives",), ("Distinguish local and global minima",), "10–15 min", "In progress", "convexity"),
+    Lesson("gradient-descent", "Computational and Numerical Mathematics", "Optimization Algorithms", "Gradient Descent", "Intermediate", ("functions", "derivatives", "partial-derivatives", "gradients", "convexity"), ("Derive the update from local slope", "Predict the effect of learning rate", "Interpret convergence and divergence"), "25–35 min", "In progress", "gradient_descent"),
 )
 
 def validate_registry(lessons=LESSONS):

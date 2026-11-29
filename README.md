@@ -12,9 +12,9 @@ The interface records score and completions only for the active browser session.
 
 ## Curriculum
 
-The curriculum browser organizes a six-track roadmap by subject and module. Its first structured lesson explores gradient descent through a derivation, worked examples, an interactive one-dimensional lab, and a knowledge check. It is marked **in progress**: prerequisite lessons, completion tracking, and the wider curriculum are not yet implemented. Existing introductory notes and games remain available in the three worlds. See [the full roadmap](CURRICULUM.md) and [module coverage](CURRICULUM_STATUS.md) for the distinction between existing and planned content.
+The curriculum browser organizes a six-track roadmap by subject and module. Five short foundation lessons lead into an in-progress gradient-descent lesson with derivation, examples, interactive plots, and knowledge checks. Direct prerequisite and previous/next links are available; optional review marks last only for the current session. Most of the wider curriculum remains planned. Existing introductory notes and games remain available in the three worlds. See [the full roadmap](CURRICULUM.md) and [module coverage](CURRICULUM_STATUS.md) for the distinction between existing and planned content.
 
-The metadata and prerequisite checks live in `curriculum/registry.py`; lesson presentation is separate from the Streamlit entry point and the numerical engine. No screenshots are presented as actual until captured from the running app.
+The metadata and prerequisite checks live in `curriculum/registry.py`; reusable rendering and content live separately from the Streamlit entry point and numerical engine. No screenshots are presented as actual until captured from the running app.
 
 **Live app:** not deployed yet. **Repository:** https://github.com/srinjayisaha/mathlab (currently private; a reader without access cannot view it). No screenshot is included until one is captured from the actual running application.
 

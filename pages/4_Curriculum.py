@@ -1,7 +1,7 @@
 """Curriculum browser, deliberately separate from the existing worlds."""
 import streamlit as st
 from curriculum.registry import TRACKS, LESSONS, validate_registry
-from curriculum.gradient_descent import render
+from curriculum.renderer import render_lesson
 from ui import setup
 
 setup("MathLab · Curriculum")
@@ -12,8 +12,9 @@ modules=TRACKS[track]
 module=st.sidebar.selectbox("Module",modules,index=2 if track=="Computational and Numerical Mathematics" else 0,key="curriculum_module")
 available=[lesson for lesson in LESSONS if lesson.subject==track and lesson.module==module]
 if available:
-    selected=st.sidebar.selectbox("Lesson",available,format_func=lambda x:x.title,key="curriculum_lesson")
-    render()
+    by_id={lesson.id:lesson for lesson in available}
+    selected=st.sidebar.selectbox("Lesson",list(by_id),format_func=lambda x:by_id[x].title,key="curriculum_lesson")
+    render_lesson(by_id[selected])
 else:
     st.caption("MathLab / Curriculum")
     st.title(module)

@@ -30,3 +30,13 @@ def test_planned_module_navigation():
     app.selectbox(key="curriculum_track").select("Mathematical Foundations").run(timeout=45)
     assert not app.exception
     assert any("planned" in info.value for info in app.info)
+
+def test_prerequisite_navigation_and_review_mark():
+    from pathlib import Path
+    from streamlit.testing.v1 import AppTest
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1] / "pages/4_Curriculum.py")).run(timeout=45)
+    app.button(key="prereq-gradient-descent-functions").click().run(timeout=45)
+    assert not app.exception
+    assert app.title[0].value == "Functions and Graphs"
+    app.checkbox(key="completed-functions").check().run(timeout=45)
+    assert "functions" in app.session_state["curriculum_completed"]
