@@ -68,4 +68,4 @@ st.caption("Lesson review marks and challenge points are kept only for this brow
 if st.button("Open the formula library",key="nav-formulas"): st.switch_page("pages/5_Resources.py")
 with st.expander("About MathLab"):
     st.write("MathLab connects mathematical explanations to tested Python computations. The examples are synthetic; the curriculum and laboratories are works in progress. NumPy supplies advanced routines such as least squares and SVD.")
-    st.markdown("[Academic references](https://ocw.mit.edu/) · [GitHub repository](https://github.com/srinjayisaha/mathlab) (currently private)")
+    st.markdown("[Academic references](https://ocw.mit.edu/) · [GitHub repository](https://github.com/srinjayisaha/mathlab)")

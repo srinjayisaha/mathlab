@@ -16,7 +16,7 @@ The light academic interface leads with a recommended first lesson, mathematical
 
 The metadata and prerequisite checks live in `curriculum/registry.py`; reusable rendering and content live separately from the Streamlit entry point and numerical engine. No screenshots are presented as actual until captured from the running app.
 
-**Live app:** not deployed yet. **Repository:** https://github.com/srinjayisaha/mathlab (currently private; a reader without access cannot view it). No screenshot is included until one is captured from the actual running application.
+**Live app:** not deployed yet. **Repository:** https://github.com/srinjayisaha/mathlab (public). No screenshot is included until one is captured from the actual running application.
 
 ## Architecture and methods
 
@@ -40,7 +40,7 @@ python -m pytest -v
 
 ## Deployment
 
-After approving a push, use [Streamlit Community Cloud](https://share.streamlit.io/) to create an app from repository `srinjayisaha/mathlab`, branch `main`, and entry point `app.py`. Select a supported Python version compatible with the pinned packages and verify a fresh build. The repository's `requirements.txt` supplies Python dependencies; no application secrets or paid APIs are needed. An app deployed from a private repository is private by default; its sharing settings can be changed separately to make the app public. Do not change either visibility setting until ready. Open the resulting URL in a signed-out browser to verify public access and test each exercise. See the [deployment](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy), [dependencies](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies), and [sharing](https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app) documentation.
+Use [Streamlit Community Cloud](https://share.streamlit.io/) to create an app from repository `srinjayisaha/mathlab`, branch `main`, and entry point `app.py`. Select a supported Python version compatible with the pinned packages and verify a fresh build. The repository's `requirements.txt` supplies Python dependencies; no application secrets or paid APIs are needed. Apps deployed from public repositories are public by default. Open the resulting URL in a signed-out browser to verify public access and test each exercise. See the [deployment](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy), [dependencies](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies), and [sharing](https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app) documentation.
 
 ## Study guide and limitations
 
