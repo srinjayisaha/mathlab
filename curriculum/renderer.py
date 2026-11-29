@@ -4,6 +4,7 @@ import plotly.graph_objects as go
 import streamlit as st
 from math_engine.statistics import posterior, generate_regression_data, mse, ols_fit
 from curriculum.foundations import CONTENTS
+from curriculum.foundations_extra import CONTENTS as EXTRA_CONTENTS
 from curriculum.gradient_descent import render as render_gradient_descent
 from curriculum.registry import LESSONS
 from charts import style_chart
@@ -15,7 +16,29 @@ def navigate(lesson_id):
     st.session_state["curriculum_lesson"] = lesson.id
 
 def plot_lesson(kind, key):
-    if kind == "bernoulli":
+    if kind == "linear-equation":
+        a=st.slider("Coefficient a",1,5,2,key=f"linear-a-{key}")
+        b=st.slider("Offset b",-5,5,3,key=f"linear-b-{key}")
+        c=st.slider("Target c",-10,15,11,key=f"linear-c-{key}")
+        domain=np.linspace(-10,10,200); solution=(c-b)/a
+        fig=go.Figure([go.Scatter(x=domain,y=a*domain+b,name="ax + b"),go.Scatter(x=domain,y=np.full_like(domain,c),name="target"),go.Scatter(x=[solution],y=[c],mode="markers",name="solution")])
+        fig.update_layout(xaxis_title="x",yaxis_title="Value",height=320)
+        st.write(f"The intersection is x = ({c} − {b}) / {a} = {solution:.3f}.")
+    elif kind == "integral":
+        b=st.slider("Upper bound b",0.5,4.,2.,.5,key=f"integral-b-{key}")
+        n=st.slider("Rectangles",2,30,5,key=f"integral-n-{key}")
+        dx=b/n; midpoints=(np.arange(n)+.5)*dx; domain=np.linspace(0,b,100)
+        fig=go.Figure([go.Bar(x=midpoints,y=midpoints,width=dx,name="midpoint rectangles",marker_color="#A8BFEB"),go.Scatter(x=domain,y=domain,name="f(x) = x",line=dict(color="#315DBA"))])
+        fig.update_layout(xaxis_title="x",yaxis_title="f(x)",height=320)
+        st.write(f"Midpoint sum = {np.sum(midpoints*dx):.3f}; exact integral = {b*b/2:.3f}. For this linear function the midpoint rule is exact in exact arithmetic.")
+    elif kind == "finite-difference":
+        x=st.slider("Point x",-4.,4.,2.,.5,key=f"finite-x-{key}")
+        h=st.select_slider("Step size h",options=[1e-8,1e-6,1e-4,.01,.1,1.],value=.1,key=f"finite-h-{key}")
+        domain=np.linspace(x-2,x+2,200); left,right=x-h,x+h; estimate=((right**2)-(left**2))/(2*h)
+        fig=go.Figure([go.Scatter(x=domain,y=domain**2,name="f(x) = x²"),go.Scatter(x=[left,right],y=[left**2,right**2],mode="lines+markers",name="central secant")])
+        fig.update_layout(xaxis_title="x",yaxis_title="f(x)",height=320)
+        st.write(f"Central estimate = {estimate:.8g}; exact derivative = {2*x:.8g}; absolute error = {abs(estimate-2*x):.2g}.")
+    elif kind == "bernoulli":
         p=st.slider("Success probability p",0.,1.,.25,.05,key=f"prob-{key}")
         fig=go.Figure(go.Bar(x=["0", "1"],y=[1-p,p],marker_color=["#8065AC", "#315DBA"]))
         fig.update_layout(xaxis_title="Outcome",yaxis_title="Probability",yaxis_range=[0,1],height=320)
@@ -74,7 +97,7 @@ def plot_lesson(kind, key):
 
 def render_lesson(lesson):
     by_id={item.id:item for item in LESSONS}
-    data=CONTENTS.get(lesson.content_id)
+    data=CONTENTS.get(lesson.content_id) or EXTRA_CONTENTS.get(lesson.content_id)
     st.caption(f"MathLab / {lesson.subject} / {lesson.module}")
     st.title(lesson.title)
     st.caption(f"{lesson.difficulty} · {lesson.minutes} · {lesson.status}")

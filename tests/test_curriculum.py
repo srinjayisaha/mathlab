@@ -52,6 +52,9 @@ def test_prerequisite_navigation_and_review_mark():
     ("Probability and Statistics", "Random Variables", "Random Variables and Expectation"),
     ("Probability and Statistics", "Sampling and Limit Theorems", "Sampling Distributions"),
     ("Mathematical Foundations of Data Science", "Linear Regression from Three Perspectives", "Least Squares and Projection"),
+    ("Mathematical Foundations", "Algebra", "Linear Equations"),
+    ("Calculus and Multivariable Calculus", "Integration", "Area and Definite Integrals"),
+    ("Computational and Numerical Mathematics", "Numerical Methods", "Numerical Differentiation"),
 ])
 def test_added_lessons_render(subject,module,title):
     from pathlib import Path
@@ -71,3 +74,9 @@ def test_worked_examples_for_new_lessons():
     from math_engine.statistics import ols_fit
     assert ols_fit([0,1,2],[1,3,5]) == pytest.approx((2,1))
     assert np.sqrt(.5*.5/25)==pytest.approx(.1)
+
+def test_new_lesson_examples():
+    from math_engine.calculus import finite_difference_gradient
+    assert (11-3)/2 == 4
+    assert 2**2/2 == 2
+    assert finite_difference_gradient(quadratic,np.array([2.,0.]),h=.1) == pytest.approx([4,0])

@@ -1,6 +1,6 @@
 # MathLab curriculum roadmap
 
-This roadmap describes the intended scope, not completed teaching content. The existing three worlds contain introductory notes and six exercises. The structured curriculum currently contains thirteen in-progress lessons, linked in the registry. Users can still access all existing worlds directly. The registry validates explicit prerequisite links and cycles. Review marks are optional and session-only.
+This roadmap describes the intended scope, not completed teaching content. The existing three worlds contain introductory notes and six exercises. The structured curriculum currently contains sixteen in-progress lessons, linked in the registry. Users can still access all existing worlds directly. The registry validates explicit prerequisite links and cycles. Review marks are optional and session-only.
 
 ## 1. Mathematical Foundations
 

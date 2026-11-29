@@ -12,5 +12,6 @@
 - Refreshed the interface with a light theme, subject-specific illustrations, reusable chart styling, a searchable formula reference, and a resettable gradient-descent lesson lab.
 - Refined the homepage spacing and added an annotated contour map, saddle contours, a sheared grid, and a probability-density plot.
 - Added a searchable lesson index, expanded formula library and glossary, and added selectable matrix and calculus challenges with hints and feedback.
+- Added introductory lessons and visual experiments for linear equations, definite integrals, and numerical differentiation.
 - Initial version-controlled snapshot of MathLab: three mathematical worlds, six exercises, foundational reading, and session progress.
 - Document numerical methods, attribution, known limitations, and local development setup.
