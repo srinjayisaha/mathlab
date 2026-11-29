@@ -31,6 +31,10 @@ LESSONS = (
     Lesson("gradients", "Calculus and Multivariable Calculus", "Partial Differentiation", "Gradients and Directional Change", "Intermediate", ("partial-derivatives",), ("Interpret the gradient and directional derivatives",), "15–20 min", "In progress", "gradients"),
     Lesson("convexity", "Calculus and Multivariable Calculus", "Multivariable Optimization", "Convexity and Minima", "Intermediate", ("derivatives",), ("Distinguish local and global minima",), "10–15 min", "In progress", "convexity"),
     Lesson("gradient-descent", "Computational and Numerical Mathematics", "Optimization Algorithms", "Gradient Descent", "Intermediate", ("functions", "derivatives", "partial-derivatives", "gradients", "convexity"), ("Derive the update from local slope", "Predict the effect of learning rate", "Interpret convergence and divergence"), "25–35 min", "In progress", "gradient_descent"),
+    Lesson("vectors", "Linear Algebra", "Vector Foundations", "Vectors and Linear Combinations", "Beginner", (), ("Express a vector as a combination of basis vectors",), "10–15 min", "In progress", "vectors"),
+    Lesson("matrices", "Linear Algebra", "Matrices", "Matrices as Transformations", "Beginner", ("vectors",), ("Interpret matrix columns as transformed basis vectors",), "15–20 min", "In progress", "matrices"),
+    Lesson("conditional-probability", "Probability and Statistics", "Probability Foundations", "Conditional Probability", "Beginner", (), ("Compute a probability conditioned on observed evidence",), "10–15 min", "In progress", "conditional-probability"),
+    Lesson("bayes", "Probability and Statistics", "Bayesian Statistics", "Bayes and Base Rates", "Intermediate", ("conditional-probability",), ("Update a prior using likelihoods and evidence",), "15–20 min", "In progress", "bayes"),
 )
 
 def validate_registry(lessons=LESSONS):

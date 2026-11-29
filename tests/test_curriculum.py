@@ -40,3 +40,25 @@ def test_prerequisite_navigation_and_review_mark():
     assert app.title[0].value == "Functions and Graphs"
     app.checkbox(key="completed-functions").check().run(timeout=45)
     assert "functions" in app.session_state["curriculum_completed"]
+
+@pytest.mark.parametrize("subject,module,title", [
+    ("Linear Algebra", "Vector Foundations", "Vectors and Linear Combinations"),
+    ("Linear Algebra", "Matrices", "Matrices as Transformations"),
+    ("Probability and Statistics", "Probability Foundations", "Conditional Probability"),
+    ("Probability and Statistics", "Bayesian Statistics", "Bayes and Base Rates"),
+])
+def test_added_lessons_render(subject,module,title):
+    from pathlib import Path
+    from streamlit.testing.v1 import AppTest
+    app=AppTest.from_file(str(Path(__file__).resolve().parents[1] / "pages/4_Curriculum.py")).run(timeout=45)
+    app.selectbox(key="curriculum_track").select(subject).run(timeout=45)
+    app.selectbox(key="curriculum_module").select(module).run(timeout=45)
+    assert not app.exception
+    assert app.title[0].value == title
+
+def test_worked_examples_for_new_lessons():
+    from math_engine.statistics import posterior
+    from math_engine.linear_algebra import determinant_2x2, transform_points
+    assert posterior(.01,.9,.95)==pytest.approx(90/585)
+    assert np.allclose(transform_points(np.diag([2,3]),[[1,1]]),[[2,3]])
+    assert determinant_2x2(np.diag([2,3]))==6

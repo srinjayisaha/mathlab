@@ -19,6 +19,11 @@ with t[2]:
         award("regression-master",100) if mse(y,pred)<=mse(y,opt)*1.1 else st.info("Move your line closer to the least-squares fit.")
 with t[3]: st.write("`ols_fit` uses `numpy.linalg.lstsq`, a stable least-squares routine rather than explicitly inverting XᵀX. The gradient and MSE are implemented from scratch.")
 st.markdown("## Bayesian Detective")
+if st.button("Study Bayes and base rates", key="bayes_curriculum"):
+    st.session_state["curriculum_track"]="Probability and Statistics"
+    st.session_state["curriculum_module"]="Bayesian Statistics"
+    st.session_state["curriculum_lesson"]="bayes"
+    st.switch_page("pages/4_Curriculum.py")
 st.markdown("Prerequisites: [conditional probability](#lesson-probability) · [Bayes and base rates](#lesson-bayes). Open the relevant lesson above to read it.")
 u=tabs()
 with u[0]: st.latex(r"P(H|E)=\frac{P(E|H)P(H)}{P(E)}"); st.write("A positive test is not the same as a high probability of the condition: base rates and false positives both matter.")

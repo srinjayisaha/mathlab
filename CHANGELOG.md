@@ -6,5 +6,6 @@
 - Added a portfolio readiness audit, data provenance, deployment guidance, and explicit AI-assistance disclosure.
 - Added a six-track curriculum catalog, roadmap and status report, plus an in-progress gradient-descent lesson and registry validation.
 - Added five linked foundation lessons, reusable rendering, interactive diagrams, and optional session-only lesson review marks.
+- Added introductory vector, matrix, conditional-probability and Bayes lessons, with interactive visualizations and links from related games.
 - Initial version-controlled snapshot of MathLab: three mathematical worlds, six exercises, foundational reading, and session progress.
 - Document numerical methods, attribution, known limitations, and local development setup.

@@ -51,3 +51,46 @@ CONTENTS = {
 "code": "def f(x):\n    return x*x\n\nprint(f(0), (f(-1) + f(1))/2)  # 0, 1", "lab": "function",
 "reference": ("MIT 18.02: Multivariable Calculus", "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/")},
 }
+
+CONTENTS.update({
+"vectors": {
+"motivation": "Data observations and model parameters are often represented as vectors, so we need a way to combine and compare them.",
+"intuition": "A two-dimensional vector can be pictured as an arrow. Scaling changes its length, and a negative scale reverses its direction.",
+"formula": r"v=a e_1+b e_2,\quad e_1=(1,0),\quad e_2=(0,1)",
+"meaning": "The coefficients a and b are scalars; e₁ and e₂ are the standard basis vectors of the plane.",
+"examples": ["Beginner: 2e₁ + 3e₂ = (2,3).", "Intermediate: (2,3) − (1,4) = (1,−1).", "Applied: a feature vector (area, age) represents two measurements of a property, though their different units matter."],
+"misconception": "A vector's coordinates depend on the chosen basis; its geometric meaning does not require a particular coordinate system.",
+"question": "What is 2e₁ + 3e₂?", "options": ["(2,3)", "(3,2)", "(5,5)"], "feedback": "Scale the two basis vectors and add their coordinates.",
+"code": "import numpy as np\ne1, e2 = np.array([1, 0]), np.array([0, 1])\nprint(2*e1 + 3*e2)  # [2 3]", "lab": "vectors",
+"reference": ("MIT 18.06: Linear Algebra", "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/")},
+"matrices": {
+"motivation": "Matrices compactly describe linear transformations, including transformations applied to feature vectors.",
+"intuition": "The columns of a matrix show where the standard basis vectors go; every other vector follows by linear combination.",
+"formula": r"A\begin{bmatrix}x_1\\x_2\end{bmatrix}=x_1a_1+x_2a_2",
+"meaning": "A is a two-column matrix, a₁ and a₂ are its columns, and x₁ and x₂ are the input coordinates.",
+"examples": ["Beginner: diag(2,3)(1,1) = (2,3).", "Intermediate: its determinant is 2×3 = 6, so areas scale by 6.", "Applied: a linear model combines features through a matrix; a singular matrix loses at least one input direction."],
+"misconception": "The determinant measures signed area scaling, not the change in the length of every vector.",
+"question": "What does diag(2,3) do to (1,1)?", "options": ["(2,3)", "(3,2)", "(6,6)"], "feedback": "The first coordinate is multiplied by 2 and the second by 3.",
+"code": "import numpy as np\nA = np.diag([2, 3])\nprint(A @ np.array([1, 1]))  # [2 3]", "lab": "matrix",
+"reference": ("MIT 18.06: Linear Algebra", "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/")},
+"conditional-probability": {
+"motivation": "A test result changes the relevant group of cases, so probabilities must be interpreted conditionally.",
+"intuition": "Among people with a condition, sensitivity is the fraction expected to test positive. This is a different group from all people who test positive.",
+"formula": r"P(A\mid B)=\frac{P(A\cap B)}{P(B)},\quad P(B)>0",
+"meaning": "A and B are events; A ∩ B is their intersection. The denominator is the probability of the event we condition on.",
+"examples": ["Beginner: if 15 of 20 people with a condition test positive, P(+|H)=15/20=0.75.", "Intermediate: if 25 people test positive in total, P(H|+)=15/25=0.60.", "Applied: a spam filter's true-positive rate and the fraction of flagged messages that are spam answer different questions."],
+"misconception": "P(A|B) and P(B|A) are generally different; independence is an additional assumption, not an automatic property.",
+"question": "If 15 of 20 people with a condition test positive, what is P(+|H)?", "options": ["0.75", "0.60", "0.20"], "feedback": "Condition on the 20 people with the condition: 15/20 = 0.75.",
+"code": "with_condition = 20\npositive_and_condition = 15\nprint(positive_and_condition / with_condition)  # 0.75", "lab": "bayes",
+"reference": ("MIT 18.05: Probability and Statistics", "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/")},
+"bayes": {
+"motivation": "A diagnostic result is more useful when interpreted alongside how common the condition was before testing.",
+"intuition": "When prevalence is low, false positives from a large unaffected group may outnumber true positives.",
+"formula": r"P(H\mid +)=\frac{P(+\mid H)P(H)}{P(+\mid H)P(H)+P(+\mid H^c)P(H^c)}",
+"meaning": "H is the condition, + a positive result, Hᶜ no condition, P(H) the prior, and P(+|H) the sensitivity. P(+|Hᶜ) is the false-positive rate.",
+"examples": ["Beginner: prevalence 1% in 10,000 people means 100 expected cases.", "Intermediate: with 90% sensitivity, expect 90 true positives; 95% specificity gives 495 false positives among 9,900 unaffected people.", "Applied: among expected positives, 90/(90+495) ≈ 15.4% have the condition. These fictional expected counts are not clinical data."],
+"misconception": "A 90% sensitivity is not a 90% posterior probability. The prior and false-positive rate also matter.",
+"question": "Approximately what fraction of positive results are true positives in the example?", "options": ["15.4%", "90%", "95%"], "feedback": "Divide 90 expected true positives by all 585 expected positives.",
+"code": "prior, sensitivity, specificity = .01, .90, .95\npositive = prior*sensitivity + (1-prior)*(1-specificity)\nprint(prior*sensitivity/positive)  # approximately 0.154", "lab": "bayes",
+"reference": ("MIT 18.05: Probability and Statistics", "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/")},
+})

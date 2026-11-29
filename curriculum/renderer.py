@@ -2,6 +2,7 @@
 import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
+from math_engine.statistics import posterior
 from curriculum.foundations import CONTENTS
 from curriculum.gradient_descent import render as render_gradient_descent
 from curriculum.registry import LESSONS
@@ -13,7 +14,25 @@ def navigate(lesson_id):
     st.session_state["curriculum_lesson"] = lesson.id
 
 def plot_lesson(kind, key):
-    if kind == "partial":
+    if kind in ("vectors", "matrix"):
+        x=st.slider("First coordinate",-3.,3.,1.,.5,key=f"lab-x-{key}")
+        y=st.slider("Second coordinate",-3.,3.,1.,.5,key=f"lab-y-{key}")
+        sx=st.slider("Horizontal scale",-2.,2.,2.,.5,key=f"lab-scale-x-{key}") if kind=="matrix" else 1.
+        sy=st.slider("Vertical scale",-2.,3.,3.,.5,key=f"lab-scale-y-{key}") if kind=="matrix" else 1.
+        fig=go.Figure()
+        fig.add_trace(go.Scatter(x=[0,x],y=[0,y],mode="lines+markers",name="input",line=dict(color="#818CF8",width=4)))
+        fig.add_trace(go.Scatter(x=[0,sx*x],y=[0,sy*y],mode="lines+markers",name="scaled output",line=dict(color="#22D3EE",width=4)))
+        fig.update_layout(xaxis_title="First coordinate",yaxis_title="Second coordinate",yaxis_scaleanchor="x",height=320)
+        st.write(f"Input ({x:.1f}, {y:.1f}); output ({sx*x:.1f}, {sy*y:.1f}).")
+    elif kind == "bayes":
+        prevalence=st.slider("Prior prevalence",.01,.5,.01,.01,key=f"lab-prior-{key}")
+        sensitivity=st.slider("Sensitivity",.1,1.,.9,.05,key=f"lab-sens-{key}")
+        specificity=st.slider("Specificity",.1,1.,.95,.05,key=f"lab-spec-{key}")
+        post=posterior(prevalence,sensitivity,specificity)
+        fig=go.Figure(go.Bar(x=["Prior", "After positive test"],y=[prevalence,post],marker_color=["#818CF8", "#22D3EE"]))
+        fig.update_layout(xaxis_title="Information",yaxis_title="Probability",yaxis_tickformat=".0%",yaxis_range=[0,1],height=320)
+        st.write(f"Under this fictional model, P(condition | positive) = {post:.1%}.")
+    elif kind == "partial":
         x=st.slider("x coordinate",-3.,3.,1.,.1,key=f"lab-x-{key}")
         y=st.slider("y coordinate",-3.,3.,2.,.1,key=f"lab-y-{key}")
         grid=np.linspace(-3,3,60); X,Y=np.meshgrid(grid,grid)
