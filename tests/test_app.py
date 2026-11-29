@@ -5,7 +5,7 @@ from streamlit.testing.v1 import AppTest
 
 ROOT = Path(__file__).resolve().parents[1]
 
-@pytest.mark.parametrize("page", ["app.py", "pages/1_Calculus.py", "pages/2_Linear_Algebra.py", "pages/3_Statistics.py"])
+@pytest.mark.parametrize("page", ["app.py", "pages/1_Calculus.py", "pages/2_Linear_Algebra.py", "pages/3_Statistics.py", "pages/4_Curriculum.py"])
 def test_page_renders(page):
     app = AppTest.from_file(str(ROOT / page)).run(timeout=45)
     assert not app.exception

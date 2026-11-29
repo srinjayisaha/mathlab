@@ -4,12 +4,14 @@
 - Dark Streamlit foundation, shared UI, session scoring, and landing page.
 - Six initial interactive exercises across calculus, linear algebra, and statistics.
 - Testable computation engines plus Pytest coverage.
+- A six-track curriculum catalog and an in-progress gradient-descent lesson with a plotted one-dimensional experiment.
 
 ## Decisions
 - Progress is session-only; no account, database, external service, or secret is required.
 - NumPy handles SVD, eigensystems, and stable least squares; the teaching algorithms are explicit where practical.
 
 ## Known limitations
+- Structured prerequisite lessons, linked dependency navigation, completion tracking and most curriculum modules are planned; see `CURRICULUM_STATUS.md`.
 - Reading notes provide a foundation, but do not yet cover every topic or deliver a full lesson and interactive case study for each item in the expanded brief. Energy forecasting, portfolio optimization, and A/B testing are conceptual examples rather than dedicated simulations.
 - The games remain curated exercises, with limited progression, worked feedback, and chart annotation. The gradient challenge evaluates the learning rate selected in the experiment on a fixed quadratic.
 - Image compression is grayscale for interactive performance.

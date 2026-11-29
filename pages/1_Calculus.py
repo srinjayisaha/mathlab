@@ -7,6 +7,8 @@ from lessons import curriculum
 setup("MathLab · Calculus"); header("WORLD 01", "Multivariable Calculus", "Navigate loss landscapes and use local curvature to reason about critical points.")
 curriculum("calculus")
 st.markdown("## Gradient Descent Arena")
+if st.button("Study the gradient descent lesson", key="arena_curriculum"):
+    st.switch_page("pages/4_Curriculum.py")
 st.markdown("Prerequisites: [functions and rates](#lesson-functions) · [gradients](#lesson-gradient) · [optional optimization](#lesson-optimization). Open the relevant lesson above to read it.")
 t=tabs()
 with t[0]:

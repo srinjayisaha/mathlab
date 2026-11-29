@@ -5,6 +5,8 @@ from ui import setup
 
 setup()
 st.caption("Choose a world below or use the sidebar. Each world includes optional foundations, experiments, and challenges.")
+if st.button("Browse the curriculum", key="home_curriculum"):
+    st.switch_page("pages/4_Curriculum.py")
 st.markdown("<div class='hero'><div class='eyebrow'>MATHLAB / COMPUTATIONAL LEARNING</div><h1>Mathematics,<br>beyond the textbook.</h1><p class='muted'>Explore the mathematical foundations of data science through interactive challenges, computational experiments, and visual simulations.</p></div>", unsafe_allow_html=True)
 columns = st.columns(3)
 for col, label, value in zip(columns, ("TOTAL POINTS", "COMPLETED CHALLENGES", "SESSION PROGRESS"), (st.session_state.points, len(st.session_state.completed), f"{len(st.session_state.completed) / 6:.0%}")):
